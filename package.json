@@ -1,0 +1,317 @@
+{
+  "name": "fjord",
+  "displayName": "Fjord",
+  "description": "Manage Docker Compose projects and containers running on OrbStack from the VS Code sidebar.",
+  "publisher": "prince-appiah",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prince-appiah/fjord.git"
+  },
+  "bugs": {
+    "url": "https://github.com/prince-appiah/fjord/issues"
+  },
+  "homepage": "https://github.com/prince-appiah/fjord#readme",
+  "icon": "media/icon.png",
+  "galleryBanner": {
+    "color": "#0B3C5D",
+    "theme": "dark"
+  },
+  "preview": true,
+  "keywords": [
+    "docker",
+    "compose",
+    "containers",
+    "orbstack",
+    "macos"
+  ],
+  "version": "0.1.0",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "fjord",
+          "title": "Fjord",
+          "icon": "media/fjord.svg"
+        }
+      ]
+    },
+    "views": {
+      "fjord": [
+        {
+          "id": "fjord.explorer",
+          "name": "Containers",
+          "icon": "media/fjord.svg",
+          "contextualTitle": "Fjord"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "fjord.refresh",
+        "title": "Refresh",
+        "category": "Fjord",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "fjord.engine.start",
+        "title": "Start OrbStack",
+        "category": "Fjord",
+        "icon": "$(play)"
+      },
+      {
+        "command": "fjord.engine.stop",
+        "title": "Stop OrbStack",
+        "category": "Fjord",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "fjord.project.start",
+        "title": "Start",
+        "category": "Fjord",
+        "icon": "$(play)"
+      },
+      {
+        "command": "fjord.project.stop",
+        "title": "Stop",
+        "category": "Fjord",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "fjord.project.restart",
+        "title": "Restart",
+        "category": "Fjord",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "fjord.project.logs",
+        "title": "Show Logs",
+        "category": "Fjord",
+        "icon": "$(output)"
+      },
+      {
+        "command": "fjord.project.openCompose",
+        "title": "Open Compose File",
+        "category": "Fjord",
+        "icon": "$(go-to-file)"
+      },
+      {
+        "command": "fjord.container.start",
+        "title": "Start",
+        "category": "Fjord",
+        "icon": "$(play)"
+      },
+      {
+        "command": "fjord.container.stop",
+        "title": "Stop",
+        "category": "Fjord",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "fjord.container.restart",
+        "title": "Restart",
+        "category": "Fjord",
+        "icon": "$(debug-restart)"
+      },
+      {
+        "command": "fjord.container.logs",
+        "title": "Show Logs",
+        "category": "Fjord",
+        "icon": "$(output)"
+      },
+      {
+        "command": "fjord.container.shell",
+        "title": "Open Shell",
+        "category": "Fjord",
+        "icon": "$(terminal)"
+      },
+      {
+        "command": "fjord.container.open",
+        "title": "Open in Browser",
+        "category": "Fjord",
+        "icon": "$(link-external)"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "fjord.engine.stop",
+          "when": "false"
+        },
+        {
+          "command": "fjord.project.start",
+          "when": "false"
+        },
+        {
+          "command": "fjord.project.stop",
+          "when": "false"
+        },
+        {
+          "command": "fjord.project.restart",
+          "when": "false"
+        },
+        {
+          "command": "fjord.project.logs",
+          "when": "false"
+        },
+        {
+          "command": "fjord.project.openCompose",
+          "when": "false"
+        },
+        {
+          "command": "fjord.container.start",
+          "when": "false"
+        },
+        {
+          "command": "fjord.container.stop",
+          "when": "false"
+        },
+        {
+          "command": "fjord.container.restart",
+          "when": "false"
+        },
+        {
+          "command": "fjord.container.logs",
+          "when": "false"
+        },
+        {
+          "command": "fjord.container.shell",
+          "when": "false"
+        },
+        {
+          "command": "fjord.container.open",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "fjord.refresh",
+          "when": "view == fjord.explorer",
+          "group": "navigation"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "fjord.engine.start",
+          "when": "view == fjord.explorer && viewItem == engine.stopped",
+          "group": "inline"
+        },
+        {
+          "command": "fjord.engine.stop",
+          "when": "view == fjord.explorer && viewItem == engine.running",
+          "group": "engine@1"
+        },
+        {
+          "command": "fjord.project.start",
+          "when": "view == fjord.explorer && viewItem == project.stopped",
+          "group": "inline@1"
+        },
+        {
+          "command": "fjord.project.stop",
+          "when": "view == fjord.explorer && viewItem =~ /^project\\.(running|partial)$/",
+          "group": "inline@1"
+        },
+        {
+          "command": "fjord.project.restart",
+          "when": "view == fjord.explorer && viewItem =~ /^project\\.(running|partial)$/",
+          "group": "inline@2"
+        },
+        {
+          "command": "fjord.project.start",
+          "when": "view == fjord.explorer && viewItem =~ /^project\\./",
+          "group": "project@1"
+        },
+        {
+          "command": "fjord.project.stop",
+          "when": "view == fjord.explorer && viewItem =~ /^project\\./",
+          "group": "project@2"
+        },
+        {
+          "command": "fjord.project.restart",
+          "when": "view == fjord.explorer && viewItem =~ /^project\\./",
+          "group": "project@3"
+        },
+        {
+          "command": "fjord.project.logs",
+          "when": "view == fjord.explorer && viewItem =~ /^project\\./",
+          "group": "project@4"
+        },
+        {
+          "command": "fjord.project.openCompose",
+          "when": "view == fjord.explorer && viewItem =~ /^project\\./",
+          "group": "project@5"
+        },
+        {
+          "command": "fjord.container.start",
+          "when": "view == fjord.explorer && viewItem == container.stopped",
+          "group": "inline@1"
+        },
+        {
+          "command": "fjord.container.shell",
+          "when": "view == fjord.explorer && viewItem =~ /^container\\.running/",
+          "group": "inline@1"
+        },
+        {
+          "command": "fjord.container.stop",
+          "when": "view == fjord.explorer && viewItem =~ /^container\\.running/",
+          "group": "inline@2"
+        },
+        {
+          "command": "fjord.container.start",
+          "when": "view == fjord.explorer && viewItem == container.stopped",
+          "group": "container@1"
+        },
+        {
+          "command": "fjord.container.stop",
+          "when": "view == fjord.explorer && viewItem =~ /^container\\.running/",
+          "group": "container@1"
+        },
+        {
+          "command": "fjord.container.restart",
+          "when": "view == fjord.explorer && viewItem =~ /^container\\.running/",
+          "group": "container@2"
+        },
+        {
+          "command": "fjord.container.logs",
+          "when": "view == fjord.explorer && viewItem =~ /^container\\./",
+          "group": "container@3"
+        },
+        {
+          "command": "fjord.container.shell",
+          "when": "view == fjord.explorer && viewItem =~ /^container\\.running/",
+          "group": "container@4"
+        },
+        {
+          "command": "fjord.container.open",
+          "when": "view == fjord.explorer && viewItem == container.running.web",
+          "group": "container@5"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "pnpm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src",
+    "package": "vsce package --no-dependencies --allow-missing-repository",
+    "test:unit": "pnpm run compile && node --test out/test/*.spec.js",
+    "test": "pnpm run test:unit"
+  },
+  "devDependencies": {
+    "@types/node": "24.x",
+    "@types/vscode": "1.100.0",
+    "@vscode/vsce": "^4.1.1",
+    "eslint": "^10.5.0",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.61.1"
+  }
+}
