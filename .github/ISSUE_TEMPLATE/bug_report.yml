@@ -1,0 +1,51 @@
+name: Bug report
+description: Something in Fjord does not work as expected
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the Fjord view
+        2. Right-click a project
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+  - type: input
+    id: fjord-version
+    attributes:
+      label: Fjord version
+      placeholder: 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: orbstack-version
+    attributes:
+      label: OrbStack version
+      description: Output of `orbctl version`
+  - type: input
+    id: vscode-version
+    attributes:
+      label: VS Code version
+      description: Code > About Visual Studio Code
+  - type: input
+    id: macos-version
+    attributes:
+      label: macOS version
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots
+      description: Remove private project and container names first.
+      render: shell
