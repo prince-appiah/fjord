@@ -101,6 +101,34 @@ describe("compose files", () => {
   });
 });
 
+describe("untrusted label values", () => {
+  it("keeps only absolute yaml paths as compose files", () => {
+    const [container] = parseContainers(
+      row(
+        "f1",
+        "shop-web-1",
+        "running",
+        "Up",
+        "",
+        "shop",
+        "web",
+        "",
+        "/etc/passwd,relative/docker-compose.yml,/work/shop/compose.yaml",
+      ),
+    );
+    assert.deepEqual(container.configFiles, ["/work/shop/compose.yaml"]);
+  });
+
+  it("ignores custom domains that are not .local hostnames", () => {
+    for (const domain of ["evil.com", "evil.com/login", "javascript:alert(1)", "*.local", "localhost"]) {
+      const [container] = parseContainers(
+        row("d2", "shop-web-1", "running", "Up", "8080/tcp", "shop", "web", domain),
+      );
+      assert.equal(getContainerUrl(container), "http://web.shop.orb.local", domain);
+    }
+  });
+});
+
 describe("getContainerUrl", () => {
   const find = (name: string) => parseContainers(OUTPUT).find((c) => c.name === name)!;
 

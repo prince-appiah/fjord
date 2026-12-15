@@ -28,6 +28,9 @@ const PROJECT_LABEL = "com.docker.compose.project";
 const SERVICE_LABEL = "com.docker.compose.service";
 const DOMAINS_LABEL = "dev.orbstack.domains";
 const CONFIG_FILES_LABEL = "com.docker.compose.project.config_files";
+const LOCAL_HOST = /^(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+local$/i;
+const isComposeFile = (path: string) => path.startsWith("/") && /\.ya?ml$/i.test(path);
+
 const NON_WEB_PORTS = new Set([1433, 2181, 3306, 5432, 5672, 6379, 9042, 9092, 11211, 27017]);
 
 // Labels is one comma-joined string with commas inside values, so extract each with .Label
@@ -65,7 +68,7 @@ export function parseContainers(output: string): Container[] {
       project: project ?? "",
       service: service ?? "",
       customDomains: customDomains ?? "",
-      configFiles: (configFiles ?? "").split(",").filter(Boolean),
+      configFiles: (configFiles ?? "").split(",").filter(isComposeFile),
     });
   }
   return containers;
@@ -112,7 +115,7 @@ export function groupProjects(containers: Container[]): Grouped {
 export function containerHost(container: Container): string {
   for (const entry of container.customDomains.split(",")) {
     const host = entry.trim().split(/[@:]/)[0];
-    if (host && !host.includes("*")) {
+    if (host && LOCAL_HOST.test(host)) {
       return host;
     }
   }

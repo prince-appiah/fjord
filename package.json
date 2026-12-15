@@ -12,6 +12,7 @@
     "url": "https://github.com/prince-appiah/fjord/issues"
   },
   "homepage": "https://github.com/prince-appiah/fjord#readme",
+  "packageManager": "pnpm@10.26.1",
   "icon": "media/icon.png",
   "galleryBanner": {
     "color": "#0B3C5D",
@@ -28,6 +29,15 @@
   "version": "0.1.0",
   "engines": {
     "vscode": "^1.100.0"
+  },
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Fjord needs a local OrbStack installation."
+    }
   },
   "categories": [
     "Other"
