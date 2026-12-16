@@ -11,6 +11,8 @@ Manage Docker Compose projects and containers running on OrbStack from the VS Co
 
 Unofficial. Not affiliated with or endorsed by OrbStack.
 
+[Website](https://tryfjord.vercel.app)
+
 ![Compose projects and their containers in the Fjord sidebar](media/screenshots/tree.png)
 
 ## Features
