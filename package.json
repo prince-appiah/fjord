@@ -11,7 +11,7 @@
   "bugs": {
     "url": "https://github.com/prince-appiah/fjord/issues"
   },
-  "homepage": "https://github.com/prince-appiah/fjord#readme",
+  "homepage": "https://tryfjord.vercel.app",
   "packageManager": "pnpm@10.26.1",
   "icon": "media/icon.png",
   "galleryBanner": {
@@ -26,7 +26,7 @@
     "orbstack",
     "macos"
   ],
-  "version": "0.1.0",
+  "version": "0.1.1",
   "engines": {
     "vscode": "^1.100.0"
   },

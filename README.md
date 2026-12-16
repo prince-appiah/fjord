@@ -1,6 +1,8 @@
 # Fjord
 
 [![CI](https://github.com/prince-appiah/fjord/actions/workflows/ci.yml/badge.svg)](https://github.com/prince-appiah/fjord/actions/workflows/ci.yml)
+[![Open VSX](https://img.shields.io/open-vsx/v/prince-appiah/fjord?label=Open%20VSX)](https://open-vsx.org/extension/prince-appiah/fjord)
+[![Open VSX downloads](https://img.shields.io/open-vsx/dt/prince-appiah/fjord?label=downloads)](https://open-vsx.org/extension/prince-appiah/fjord)
 [![License: MIT](https://img.shields.io/github/license/prince-appiah/fjord)](LICENSE)
 ![VS Code ^1.100](https://img.shields.io/badge/VS%20Code-%5E1.100-007ACC)
 ![Platform: macOS](https://img.shields.io/badge/platform-macOS-lightgrey)
@@ -8,6 +10,8 @@
 Manage Docker Compose projects and containers running on OrbStack from the VS Code sidebar.
 
 Unofficial. Not affiliated with or endorsed by OrbStack.
+
+[Website](https://tryfjord.vercel.app)
 
 ![Compose projects and their containers in the Fjord sidebar](media/screenshots/tree.png)
 
@@ -28,7 +32,7 @@ Unofficial. Not affiliated with or endorsed by OrbStack.
 
 ## Install
 
-Download the `.vsix` from [Releases](https://github.com/prince-appiah/fjord/releases). In VS Code open the Extensions view, choose **… > Install from VSIX…** and pick the file.
+Install from [Open VSX](https://open-vsx.org/extension/prince-appiah/fjord) in VSCodium and other editors that use that registry. In VS Code, download the `.vsix` from [Releases](https://github.com/prince-appiah/fjord/releases). In VS Code open the Extensions view, choose **… > Install from VSIX…** and pick the file.
 
 ## Requirements
 
