@@ -322,6 +322,6 @@
     "@vscode/vsce": "^4.1.1",
     "eslint": "^10.5.0",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.61.1"
+    "typescript-eslint": "^8.77.0"
   }
 }
